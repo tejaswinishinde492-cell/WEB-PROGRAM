@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Animal Adoption</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f8fb;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        select, button {
+            padding: 10px;
+            margin-top: 15px;
+            width: 100%;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🐾 Animal Adoption</h1>
+
+    <div class="container">
+        <label for="animal">Choose an animal to adopt:</label>
+        <select id="animal">
+            <option value="">-- Select an Animal --</option>
+            <option value="Cat">Cat</option>
+            <option value="Dog">Dog</option>
+            <option value="Hamster">Hamster</option>
+            <option value="Rabbit">Rabbit</option>
+        </select>
+
+        <button onclick="adoptAnimal()">Adopt</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        function adoptAnimal() {
+            let animal = document.getElementById("animal").value;
+            let result = document.getElementById("result");
+
+            if (animal === "") {
+                result.innerText = "Please select an animal first!";
+            } else {
+                result.innerText = "🎉 You have chosen to adopt a " + animal + "! Great choice!";
+            }
+        }
+    </script>
+
+</body>
+</html>
